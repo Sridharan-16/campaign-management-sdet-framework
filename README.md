@@ -1,6 +1,6 @@
 # Campaign Management QA Automation Assignment
 
-Welcome to my Playwright testing framework submission! This repository elevates the `codex_try` mock application into a full-scale SDET ecosystem. It proves production-readiness through strict Page Object Models, API abstraction layers, CI/CD automation, and custom dashboard reporting integrations.
+Welcome to my Playwright testing framework submission! This repository elevates the local mock application into a full-scale SDET ecosystem. It proves production-readiness through strict Page Object Models, API abstraction layers, CI/CD automation, and custom dashboard reporting integrations.
 
 ---
 

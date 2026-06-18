@@ -1,0 +1,19 @@
+﻿{
+  "name": "campaign-management-automation-assignment",
+  "version": "1.0.0",
+  "description": "Playwright automation suite for the Campaign Management SDET take-home assignment, with a local AUT fixture.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test",
+    "test:ui-flows": "playwright test tests/campaign-workflows.spec.js",
+    "test:api": "playwright test tests/api-contract.spec.js",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report"
+  },
+  "keywords": ["campaign-management", "playwright", "sdet", "automation"],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.54.0"
+  }
+}

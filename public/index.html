@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campaign Management</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Marketing Operations</p>
+        <h1>Campaign Management</h1>
+      </div>
+      <button id="resetButton" type="button">Reset data</button>
+    </header>
+    <main>
+      <section class="metrics" aria-label="Campaign summary">
+        <article><span id="metric-total">0</span><small>Total</small></article>
+        <article><span id="metric-draft">0</span><small>Draft</small></article>
+        <article><span id="metric-scheduled">0</span><small>Scheduled</small></article>
+        <article><span id="metric-queued">0</span><small>Queued</small></article>
+        <article><span id="metric-sent">0</span><small>Sent</small></article>
+        <article><span id="metric-failed">0</span><small>Failed</small></article>
+      </section>
+      <section class="layout">
+        <form id="campaignForm" class="panel" novalidate>
+          <h2>Create campaign</h2>
+          <div id="formAlert" class="alert" role="alert" hidden></div>
+          <label>Campaign name<input id="name" name="name" autocomplete="off" minlength="3" maxlength="80" required /></label>
+          <div class="row">
+            <label>Channel<select id="channel" name="channel" required><option>Email</option><option>SMS</option><option>Push</option></select></label>
+            <label>Audience segment<select id="audienceSegment" name="audienceSegment" required><option value="trial-users">Trial users</option><option value="dormant-users">Dormant users</option><option value="premium-users">Premium customers</option><option value="all-users">All opted-in users</option></select></label>
+          </div>
+          <div class="estimate" aria-live="polite"><span>Estimated recipients</span><strong id="estimateValue">-</strong></div>
+          <fieldset>
+            <legend>Send mode</legend>
+            <label class="radio"><input type="radio" name="sendMode" value="now" checked /> Send now</label>
+            <label class="radio"><input type="radio" name="sendMode" value="scheduled" /> Schedule</label>
+          </fieldset>
+          <label id="scheduleField" hidden>Scheduled date and time<input id="scheduledAt" name="scheduledAt" type="datetime-local" /></label>
+          <label>Message<textarea id="message" name="message" minlength="10" maxlength="240" rows="5" required></textarea></label>
+          <button class="primary" type="submit">Create campaign</button>
+        </form>
+        <section class="panel list-panel">
+          <div class="list-header">
+            <h2>Campaigns</h2>
+            <div class="filters" aria-label="Campaign filters">
+              <input id="search" placeholder="Search" aria-label="Search campaigns" />
+              <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Draft</option><option>Scheduled</option><option>Queued</option><option>Sent</option><option>Failed</option></select>
+              <select id="channelFilter" aria-label="Filter by channel"><option value="">All channels</option><option>Email</option><option>SMS</option><option>Push</option></select>
+            </div>
+          </div>
+          <div id="campaignList" class="campaign-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

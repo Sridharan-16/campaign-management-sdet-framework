@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QA Automation Dashboard</title>
+    <link rel="stylesheet" href="/qa.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav>
+        <strong>QA Automation</strong>
+        <div>
+          <a href="/">Campaign app</a>
+          <a href="/docs/api/openapi.yaml">OpenAPI</a>
+        </div>
+      </nav>
+      <section class="hero-content">
+        <p class="eyebrow">SDET Take-Home Deliverable</p>
+        <h1>Campaign Management Test Runner</h1>
+        <p class="summary">Run and present the automation suite that validates campaign creation, estimates, launch behavior, filtering, API contracts, and repeatable setup.</p>
+        <div class="actions">
+          <button id="runTests" type="button">Run Playwright suite</button>
+          <a class="secondary" href="/">Open app under test</a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="status-grid" aria-label="Test result summary">
+        <article><span id="statusLabel">Ready</span><small>Status</small></article>
+        <article><span id="passedCount">-</span><small>Passed</small></article>
+        <article><span id="failedCount">-</span><small>Failed</small></article>
+        <article><span id="duration">-</span><small>Duration</small></article>
+      </section>
+
+      <section class="workspace">
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Automation Coverage</h2>
+            <button id="refreshScenarios" type="button">Refresh</button>
+          </div>
+          <div id="scenarioList" class="scenario-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title" style="align-items:flex-start;">
+            <div>
+              <h2>Latest Run</h2>
+              <div id="lastRunTime" style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Never run</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <a id="viewReportBtn" class="secondary" href="/report/index.html" target="_blank" hidden style="padding:5px 10px; font-size:0.85rem; border-color:var(--line);">View Report</a>
+              <button id="downloadLogsBtn" type="button" hidden style="padding:5px 10px; font-size:0.85rem; border-color:var(--line);">Download Logs</button>
+              <span id="runBadge" class="badge idle">Idle</span>
+            </div>
+          </div>
+          <div id="runOutput" class="run-output">Click “Run Playwright suite” to execute the tests and show results here.</div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/qa.js"></script>
+  </body>
+</html>
